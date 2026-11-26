@@ -1,13 +1,28 @@
-//
-// Created by angel on 11/26/2026.
-//
+#pragma once
 
-#ifndef DAA_CAMPUS_PROJECT_GRAPH_H
-#define DAA_CAMPUS_PROJECT_GRAPH_H
+#include <string>
+#include <vector>
 
-
-class graph {
+struct Edge {
+    int to;
+    std::string heading;
+    double distance;
+    double speed;
 };
 
+class Graph {
+public:
+    bool loadCSV(const std::string& filename);
 
-#endif //DAA_CAMPUS_PROJECT_GRAPH_H
+    int vertexCount() const;
+    int edgeCount() const;
+
+    int findVertex(const std::string& name) const;
+    const std::string& vertexName(int index) const;
+
+    const std::vector<Edge>& neighbors(int index) const;
+
+private:
+    std::vector<std::string> vertices;
+    std::vector<std::vector<Edge>> adjacencyList;
+};
