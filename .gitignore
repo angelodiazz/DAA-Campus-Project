@@ -1,0 +1,24 @@
+# CLion
+.idea/
+
+# CMake build directories
+cmake-build-*/
+build/
+out/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+
+# Compiled files
+*.exe
+*.obj
+*.o
+*.dll
+*.so
+*.a
+*.lib
+
+# Operating system files
+.DS_Store
+Thumbs.db
+.git-backup
