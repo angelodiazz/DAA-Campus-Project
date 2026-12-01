@@ -14,10 +14,6 @@ FGCU campus navigation and tour optimization application.
 2. Routing Engine
 3. Campus Tour (TSP)
 
-## Development
-Each component is developed independently using Git
-feature branches and integrated through pull requests.
-
 ## Course
 COT 3400 - Design & Analysis of Algorithms
 Florida Gulf Coast University
