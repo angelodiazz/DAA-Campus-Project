@@ -7,6 +7,7 @@ namespace {
 // Table indices refer to positions in locations; order stores graph vertex IDs.
 constexpr double EPS = 1e-9;
 
+//Validates the distance table: up to 7 stops, finite and non-negative distances
 bool validTable(const std::vector<int>& locations, const DistanceTable& distances) {
     const auto n = locations.size();
     if (n < 2 || n > 8 || distances.size() != n) return false;
@@ -28,6 +29,8 @@ bool alphabeticallyEarlier(const std::vector<int>& a, const std::vector<int>& b)
 }
 
 // Generate each permutation manually, keeping the starting location fixed.
+// Generates every possible tour order
+// O(k•k!)
 void enumerateTours(const std::vector<int>& locations,
                     const DistanceTable& distances,
                     std::vector<int>& current,
@@ -65,7 +68,8 @@ void enumerateTours(const std::vector<int>& locations,
     }
 }
 
-    // Expand each stop-to-stop leg into the original campus graph edges.
+// Reconstructs walking path from the original campus graph after finding the best order of buildings
+// // O(kV + k^2)
 bool expandTour(const Graph& graph,
                 const std::vector<int>& locations,
                 const std::vector<DijkstraResult>& trees,
@@ -83,9 +87,10 @@ bool expandTour(const Graph& graph,
     }
     return true;
 }
+}
 
-} // namespace
-
+// Finds optimal tour from all possibilities
+// O(k•k!)
 TourResult bruteForceTour(const std::vector<int>& locations,
                           const DistanceTable& distances) {
     TourResult best;
@@ -99,6 +104,8 @@ TourResult bruteForceTour(const std::vector<int>& locations,
     return best;
 }
 
+//Chooses closest unisited stop
+// Thetha(k^2)
 TourResult nearestNeighborTour(const std::vector<int>& locations,
                                const DistanceTable& distances) {
     TourResult result;
@@ -137,6 +144,8 @@ TourResult nearestNeighborTour(const std::vector<int>& locations,
     return result;
 }
 
+// Coordinates both algorithms and compare results
+//O((k+1)(V+E)logV + k•k!)
 TourComparison compareTours(const Graph& graph, int start,
                             const std::vector<int>& stops) {
     TourComparison result;
